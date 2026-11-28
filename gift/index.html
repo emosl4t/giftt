@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С любовью 💝</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+            color: #fff;
+            background: linear-gradient(135deg, #2b1055, #7597de);
+        }
+
+        .container {
+            position: relative;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .message {
+            font-size: 24px;
+            text-align: center;
+            animation: fadeIn 1s ease;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: white;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="message" id="message"></div>
+    </div>
+
+    <script>
+        const messages = [
+            'ты — моя любимая подруга ☀️',
+            'с тобой всё светлее',
+            'ты самая красивая 💫',
+            'я очень тебя ценю',
+            'самая лучшая на свете',
+            'скучаю по тебе…',
+            'ты делаешь меня счастливым'
+        ];
+
+        let currentMessage = 0;
+        const messageElement = document.getElementById('message');
+
+        function typeMessage(text) {
+            messageElement.innerHTML = '';
+            let i = 0;
+            
+            const interval = setInterval(() => {
+                messageElement.innerHTML = text.slice(0, i) + (i < text.length ? '<span class="cursor"></span>' : '');
+                i++;
+                if (i > text.length) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        currentMessage = (currentMessage + 1) % messages.length;
+                        typeMessage(messages[currentMessage]);
+                    }, 3000);
+                }
+            }, 100);
+        }
+
+        typeMessage(messages[currentMessage]);
+    </script>
+</body>
+</html>
